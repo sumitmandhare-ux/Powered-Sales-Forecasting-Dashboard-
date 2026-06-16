@@ -1,0 +1,555 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--surface3:#1e2d45;
+  --accent1:#6366f1;--accent2:#8b5cf6;--accent3:#06b6d4;--accent4:#10b981;
+  --warn:#f59e0b;--danger:#ef4444;
+  --text1:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
+  --border:rgba(99,102,241,0.2);--border2:rgba(255,255,255,0.06);
+  --glow:rgba(99,102,241,0.15);
+}
+body{background:var(--bg);color:var(--text1);font-family:'Inter',sans-serif;min-height:100vh;font-size:13px}
+.dash{padding:16px;max-width:1200px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border2)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.logo-text{font-size:17px;font-weight:700;letter-spacing:-0.3px;background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-right{display:flex;align-items:center;gap:10px}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3)}
+.tabs{display:flex;gap:4px;margin-bottom:18px;background:var(--surface);padding:4px;border-radius:12px;border:1px solid var(--border2);overflow-x:auto}
+.tab{padding:7px 14px;border-radius:9px;border:none;background:transparent;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.tab.active{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff}
+.tab i{font-size:14px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+.kpi-label{font-size:11px;color:var(--text3);font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.kpi-value{font-size:22px;font-weight:700;background:linear-gradient(135deg,#f1f5f9,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.kpi-change{font-size:11px;margin-top:6px;font-weight:600}
+.kpi-change.up{color:var(--accent4)}
+.kpi-change.down{color:var(--danger)}
+.kpi-icon{position:absolute;right:12px;top:12px;font-size:20px;opacity:0.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:16px}
+.card-title{font-size:13px;font-weight:600;color:var(--text1);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.card-title i{font-size:16px;color:var(--accent1)}
+.chart-wrap{position:relative;height:200px;width:100%}
+.chart-wrap-lg{position:relative;height:240px;width:100%}
+.model-btns{display:flex;gap:6px;margin-bottom:12px}
+.mbtn{padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:11px;cursor:pointer;font-weight:500;transition:all 0.2s}
+.mbtn.active{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;border-color:transparent}
+.model-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.mscore{background:var(--surface2);border-radius:10px;padding:10px;text-align:center;border:1px solid var(--border2)}
+.mscore-name{font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;margin-bottom:4px}
+.mscore-val{font-size:16px;font-weight:700;color:var(--accent4)}
+.mscore-mape{font-size:10px;color:var(--text3)}
+.insight-panel{background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(139,92,246,0.08));border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:14px;margin-bottom:14px}
+.insight-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;font-weight:700;color:var(--accent1);text-transform:uppercase;letter-spacing:0.5px}
+.insight-loading{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);padding:10px 0}
+.insight-text{font-size:12px;color:var(--text2);line-height:1.7;white-space:pre-wrap}
+.insight-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border2);font-size:12px;color:var(--text2)}
+.insight-item:last-child{border-bottom:none}
+.insight-bullet{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.dot-green{background:var(--accent4)}
+.dot-amber{background:var(--warn)}
+.dot-red{background:var(--danger)}
+.dot-blue{background:var(--accent3)}
+.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.filter-label{font-size:11px;color:var(--text3);font-weight:600}
+.fsel{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text1);font-size:11px;padding:6px 10px;outline:none;cursor:pointer}
+.horizon-btns{display:flex;gap:6px;margin-bottom:12px}
+.hbtn{padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:11px;cursor:pointer;font-weight:600;transition:all 0.2s}
+.hbtn.active{background:rgba(6,182,212,0.2);color:var(--accent3);border-color:var(--accent3)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)}
+.leg-dot{width:10px;height:3px;border-radius:2px}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.promo-card{background:var(--surface2);border-radius:10px;padding:10px;border:1px solid var(--border2)}
+.promo-val{font-size:20px;font-weight:700;color:var(--text1)}
+.promo-label{font-size:10px;color:var(--text3);font-weight:500}
+.rec-list{display:flex;flex-direction:column;gap:8px}
+.rec-item{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;border:1px solid var(--border2)}
+.rec-icon{font-size:18px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.rec-icon.green{background:rgba(16,185,129,0.15);color:var(--accent4)}
+.rec-icon.blue{background:rgba(6,182,212,0.15);color:var(--accent3)}
+.rec-icon.amber{background:rgba(245,158,11,0.15);color:var(--warn)}
+.rec-icon.red{background:rgba(239,68,68,0.15);color:var(--danger)}
+.rec-text{font-size:12px;color:var(--text2);line-height:1.5}
+.rec-text strong{color:var(--text1);font-weight:600}
+.section{display:none}
+.section.active{display:block}
+.gen-btn{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+.gen-btn:hover{opacity:0.9;transform:scale(0.98)}
+.gen-btn:disabled{opacity:0.5;cursor:not-allowed}
+.spin{animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.heatmap-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:6px}
+.heatmap-cell{height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600}
+.months-row{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:3px}
+.month-label{font-size:9px;color:var(--text3);text-align:center}
+.heatmap-label{font-size:10px;color:var(--text3);margin-bottom:4px}
+.export-btns{display:flex;gap:8px;margin-top:14px}
+.ebtn{padding:7px 14px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text2);font-size:12px;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+.ebtn:hover{border-color:var(--accent1);color:var(--accent1)}
+</style>
+
+<div class="dash">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">SF</div>
+      <div>
+        <div class="logo-text">SalesCast AI</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:1px">Intelligent Revenue Forecasting Platform</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span style="font-size:11px;color:var(--text3)">Last updated: Jun 16, 2026</span>
+      <div class="badge"><i class="ti ti-bolt" aria-hidden="true"></i> Live</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">FILTERS</span>
+    <select class="fsel" id="fDate"><option>Last 12 Months</option><option>Last 6 Months</option><option>Last 24 Months</option></select>
+    <select class="fsel" id="fCat"><option>All Categories</option><option>Electronics</option><option>Apparel</option><option>Home & Garden</option><option>Sports</option></select>
+    <select class="fsel" id="fRegion"><option>All Regions</option><option>North</option><option>South</option><option>East</option><option>West</option></select>
+    <select class="fsel" id="fChannel"><option>All Channels</option><option>Online</option><option>Retail</option><option>Wholesale</option></select>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" onclick="switchTab(0)" role="tab"><i class="ti ti-dashboard" aria-hidden="true"></i>Executive</button>
+    <button class="tab" onclick="switchTab(1)" role="tab"><i class="ti ti-chart-line" aria-hidden="true"></i>Forecast</button>
+    <button class="tab" onclick="switchTab(2)" role="tab"><i class="ti ti-calendar-event" aria-hidden="true"></i>Seasonal</button>
+    <button class="tab" onclick="switchTab(3)" role="tab"><i class="ti ti-tag" aria-hidden="true"></i>Promotions</button>
+    <button class="tab" onclick="switchTab(4)" role="tab"><i class="ti ti-brain" aria-hidden="true"></i>AI Insights</button>
+  </div>
+
+  <div id="tab0" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total Revenue</div><div class="kpi-value">$4.82M</div><div class="kpi-change up">↑ 18.4% YoY</div><i class="ti ti-currency-dollar kpi-icon" aria-hidden="true"></i></div>
+      <div class="kpi"><div class="kpi-label">Avg Daily Sales</div><div class="kpi-value">$13.2K</div><div class="kpi-change up">↑ 9.7% MoM</div><i class="ti ti-trending-up kpi-icon" aria-hidden="true"></i></div>
+      <div class="kpi"><div class="kpi-label">Monthly Growth</div><div class="kpi-value">+14.3%</div><div class="kpi-change up">↑ 2.1% vs prev</div><i class="ti ti-chart-bar kpi-icon" aria-hidden="true"></i></div>
+      <div class="kpi"><div class="kpi-label">Forecasted Rev</div><div class="kpi-value">$5.61M</div><div class="kpi-change up">Next 90 days</div><i class="ti ti-telescope kpi-icon" aria-hidden="true"></i></div>
+      <div class="kpi"><div class="kpi-label">YoY Growth</div><div class="kpi-value">18.4%</div><div class="kpi-change up">Above target</div><i class="ti ti-rocket kpi-icon" aria-hidden="true"></i></div>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-title"><span><i class="ti ti-chart-line" aria-hidden="true" style="margin-right:6px"></i>12-Month Revenue Trend + Forecast</span></div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#6366f1;width:16px"></div>Actual</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#10b981;width:16px;border-top:2px dashed #10b981;height:0;margin-top:1px"></div>Forecast</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(99,102,241,0.2);width:16px;height:10px;border-radius:2px"></div>Confidence Band</div>
+        </div>
+        <div class="chart-wrap-lg"><canvas id="mainChart" role="img" aria-label="12-month revenue trend with forecast showing growth from Jan to Jun 2026">Monthly revenue trend over 12 months with forecast projection.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-podium" aria-hidden="true" style="margin-right:6px"></i>Top Products</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div id="topProds"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-chart-dots" aria-hidden="true" style="margin-right:6px"></i>Weekly Sales Pattern</div>
+        <div class="chart-wrap"><canvas id="weekChart" role="img" aria-label="Weekly sales pattern by day of week">Weekly sales distribution across Monday to Sunday.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-chart-pie" aria-hidden="true" style="margin-right:6px"></i>Revenue by Channel</div>
+        <div class="chart-wrap"><canvas id="channelChart" role="img" aria-label="Revenue breakdown by sales channel">Revenue by online, retail, and wholesale channels.</canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab1" class="section">
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-title"><i class="ti ti-robot" aria-hidden="true" style="margin-right:6px"></i>Model Selection & Forecast Horizon</div>
+      <div class="model-scores">
+        <div class="mscore"><div class="mscore-name">ARIMA</div><div class="mscore-val">94.2%</div><div class="mscore-mape">MAPE: 5.8%</div></div>
+        <div class="mscore"><div class="mscore-name" style="color:#8b5cf6">Prophet</div><div class="mscore-val" style="color:#8b5cf6">96.7%</div><div class="mscore-mape">MAPE: 3.3%</div></div>
+        <div class="mscore"><div class="mscore-name" style="color:#06b6d4">LSTM</div><div class="mscore-val" style="color:#06b6d4">97.9%</div><div class="mscore-mape">MAPE: 2.1%</div></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:5px;font-weight:600">MODEL</div>
+          <div class="model-btns">
+            <button class="mbtn" onclick="setModel('ARIMA',this)">ARIMA</button>
+            <button class="mbtn active" onclick="setModel('Prophet',this)">Prophet</button>
+            <button class="mbtn" onclick="setModel('LSTM',this)">LSTM</button>
+            <button class="mbtn" onclick="setModel('Ensemble',this)">Ensemble</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:5px;font-weight:600">HORIZON</div>
+          <div class="horizon-btns">
+            <button class="hbtn" onclick="setHorizon(30,this)">30 Days</button>
+            <button class="hbtn active" onclick="setHorizon(60,this)">60 Days</button>
+            <button class="hbtn" onclick="setHorizon(90,this)">90 Days</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-title"><i class="ti ti-chart-area" aria-hidden="true" style="margin-right:6px"></i>Forecast vs Actual — <span id="modelLabel" style="color:var(--accent2)">Prophet</span> Model (<span id="horizonLabel" style="color:var(--accent3)">60-day</span>)</div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-dot" style="background:#6366f1;width:16px"></div>Actual Sales</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#10b981;width:16px"></div>Predicted</div>
+        <div class="leg-item"><div class="leg-dot" style="background:rgba(16,185,129,0.2);width:16px;height:10px;border-radius:2px"></div>95% Confidence</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#f59e0b;width:12px"></div>Trend</div>
+      </div>
+      <div style="position:relative;height:260px"><canvas id="forecastChart" role="img" aria-label="Forecast vs actual sales comparison chart with confidence bands">Forecast vs actual sales comparison.</canvas></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-target" aria-hidden="true" style="margin-right:6px"></i>Model Accuracy Comparison</div>
+        <div class="chart-wrap"><canvas id="accuracyChart" role="img" aria-label="Bar chart comparing accuracy of ARIMA, Prophet, LSTM models">Model accuracy comparison.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-trending-up" aria-hidden="true" style="margin-right:6px"></i>Forecast Summary</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:var(--surface2);border-radius:10px;padding:12px;border-left:3px solid var(--accent1)">
+            <div style="font-size:10px;color:var(--text3);font-weight:600">30-DAY FORECAST</div>
+            <div style="font-size:20px;font-weight:700;color:var(--text1);margin:4px 0">$1.72M</div>
+            <div style="font-size:11px;color:var(--accent4)">↑ 12.3% vs prior period</div>
+          </div>
+          <div style="background:var(--surface2);border-radius:10px;padding:12px;border-left:3px solid var(--accent2)">
+            <div style="font-size:10px;color:var(--text3);font-weight:600">60-DAY FORECAST</div>
+            <div style="font-size:20px;font-weight:700;color:var(--text1);margin:4px 0">$3.58M</div>
+            <div style="font-size:11px;color:var(--accent4)">↑ 15.7% vs prior period</div>
+          </div>
+          <div style="background:var(--surface2);border-radius:10px;padding:12px;border-left:3px solid var(--accent3)">
+            <div style="font-size:10px;color:var(--text3);font-weight:600">90-DAY FORECAST</div>
+            <div style="font-size:20px;font-weight:700;color:var(--text1);margin:4px 0">$5.61M</div>
+            <div style="font-size:11px;color:var(--accent4)">↑ 18.9% vs prior period</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab2" class="section">
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-title"><i class="ti ti-calendar-stats" aria-hidden="true" style="margin-right:6px"></i>Monthly Revenue Heatmap</div>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:8px">
+        <div class="heatmap-label">Heat intensity = revenue volume</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text3)">
+          <div style="width:10px;height:10px;background:rgba(99,102,241,0.1);border-radius:2px"></div>Low
+          <div style="width:10px;height:10px;background:rgba(99,102,241,0.5);border-radius:2px"></div>Mid
+          <div style="width:10px;height:10px;background:#6366f1;border-radius:2px"></div>High
+        </div>
+      </div>
+      <div class="months-row" id="monthsRow"></div>
+      <div id="heatmapGrid" class="heatmap-grid"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--text3)">
+        <span>2025</span><span>2026</span>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true" style="margin-right:6px"></i>Monthly Seasonality Index</div>
+        <div class="chart-wrap"><canvas id="seasonChart" role="img" aria-label="Monthly seasonality index showing peak months">Seasonality index per month.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-confetti" aria-hidden="true" style="margin-right:6px"></i>Holiday & Festival Impact</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div id="holidayList"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-title"><i class="ti ti-chart-line" aria-hidden="true" style="margin-right:6px"></i>Seasonal Decomposition — Trend + Seasonality + Residuals</div>
+      <div style="position:relative;height:200px"><canvas id="decompChart" role="img" aria-label="Seasonal decomposition chart with trend and seasonality components">Seasonal decomposition of time series.</canvas></div>
+    </div>
+  </div>
+
+  <div id="tab3" class="section">
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi"><div class="kpi-label">Promo Revenue</div><div class="kpi-value">$2.1M</div><div class="kpi-change up">↑ 43.6% lift</div><i class="ti ti-rosette-discount kpi-icon" aria-hidden="true"></i></div>
+      <div class="kpi"><div class="kpi-label">Campaigns Run</div><div class="kpi-value">24</div><div class="kpi-change up">↑ 8 vs LY</div><i class="ti ti-speakerphone kpi-icon" aria-hidden="true"></i></div>
+      <div class="kpi"><div class="kpi-label">Avg ROI</div><div class="kpi-value">312%</div><div class="kpi-change up">↑ 28% vs LY</div><i class="ti ti-moneybag kpi-icon" aria-hidden="true"></i></div>
+      <div class="kpi"><div class="kpi-label">Best Discount</div><div class="kpi-value">25%</div><div class="kpi-change up">Optimal band</div><i class="ti ti-percentage kpi-icon" aria-hidden="true"></i></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true" style="margin-right:6px"></i>Promo vs Non-Promo Sales</div>
+        <div class="chart-wrap"><canvas id="promoChart" role="img" aria-label="Comparison of promotional vs non-promotional sales by month">Promo vs non-promo sales.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-percentage" aria-hidden="true" style="margin-right:6px"></i>Discount Effectiveness</div>
+        <div class="chart-wrap"><canvas id="discountChart" role="img" aria-label="Sales lift by discount percentage band">Discount band effectiveness.</canvas></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-title"><i class="ti ti-timeline" aria-hidden="true" style="margin-right:6px"></i>Campaign ROI Timeline</div>
+      <div style="position:relative;height:180px"><canvas id="roiChart" role="img" aria-label="Campaign ROI over time">Campaign ROI timeline.</canvas></div>
+    </div>
+  </div>
+
+  <div id="tab4" class="section">
+    <div class="insight-panel">
+      <div class="insight-header"><i class="ti ti-sparkles" aria-hidden="true"></i> AI Insights Engine — Powered by Claude</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Generate intelligent business insights from your sales data using Claude AI.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <select class="fsel" id="insightType">
+          <option value="forecast">Sales Forecast & Growth</option>
+          <option value="inventory">Inventory Recommendations</option>
+          <option value="risk">Revenue Risk Alerts</option>
+          <option value="seasonal">Seasonal Strategy</option>
+          <option value="promo">Promotion Optimization</option>
+        </select>
+        <button class="gen-btn" onclick="generateInsight()" id="genBtn"><i class="ti ti-robot" aria-hidden="true"></i> Generate AI Insight</button>
+      </div>
+      <div id="insightOutput"></div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-title"><i class="ti ti-bulb" aria-hidden="true" style="margin-right:6px"></i>Smart Business Recommendations</div>
+      <div class="rec-list" id="recList"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-alert-triangle" aria-hidden="true" style="margin-right:6px"></i>Revenue Risk Indicators</div>
+        <div style="display:flex;flex-direction:column;gap:8px" id="riskList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-package" aria-hidden="true" style="margin-right:6px"></i>Inventory Signals</div>
+        <div style="display:flex;flex-direction:column;gap:8px" id="inventoryList"></div>
+      </div>
+    </div>
+    <div class="export-btns">
+      <button class="ebtn"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> Export PDF Report</button>
+      <button class="ebtn"><i class="ti ti-table-export" aria-hidden="true"></i> Export to Excel</button>
+      <button class="ebtn"><i class="ti ti-download" aria-hidden="true"></i> Download Data</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const actualSales=[320,298,345,380,412,398,441,467,489,510,548,582];
+const forecastSales=[null,null,null,null,null,null,null,null,null,null,null,null,610,638,665,692,718,748];
+const forecastLabels=[...months,'Jul','Aug','Sep','Oct','Nov','Dec'];
+const upperBand=[null,null,null,null,null,null,null,null,null,null,null,null,650,680,710,742,770,802];
+const lowerBand=[null,null,null,null,null,null,null,null,null,null,null,null,570,596,620,642,666,694];
+
+function makeGrad(ctx,c1,c2){const g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,c1);g.addColorStop(1,c2);return g}
+
+let mainChartInst,forecastChartInst,weekChartInst,channelChartInst,accuracyChartInst,seasonChartInst,promoChartInst,discountChartInst,roiChartInst,decompChartInst;
+
+function initMainChart(){
+  const ctx=document.getElementById('mainChart').getContext('2d');
+  const g=makeGrad(ctx,'rgba(99,102,241,0.4)','rgba(99,102,241,0.02)');
+  mainChartInst=new Chart(ctx,{type:'line',data:{labels:forecastLabels,datasets:[
+    {label:'Actual',data:[...actualSales,...Array(6).fill(null)],borderColor:'#6366f1',backgroundColor:g,fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#6366f1',borderWidth:2.5},
+    {label:'Forecast',data:[...Array(11).fill(null),582,610,638,665,692,718,748],borderColor:'#10b981',backgroundColor:'transparent',borderDash:[6,3],tension:0.4,pointRadius:3,pointBackgroundColor:'#10b981',borderWidth:2},
+    {label:'Upper',data:upperBand,borderColor:'transparent',backgroundColor:'rgba(16,185,129,0.1)',fill:'+1',pointRadius:0,borderWidth:0},
+    {label:'Lower',data:lowerBand,borderColor:'transparent',backgroundColor:'rgba(16,185,129,0.1)',fill:false,pointRadius:0,borderWidth:0}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#1a2235',titleColor:'#f1f5f9',bodyColor:'#94a3b8',borderColor:'rgba(99,102,241,0.3)',borderWidth:1,callbacks:{label:i=>`${i.dataset.label}: $${i.parsed.y}K`}}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10},callback:v=>`$${v}K`}}}}});
+}
+
+function initWeekChart(){
+  const ctx=document.getElementById('weekChart').getContext('2d');
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const vals=[42,45,51,49,68,89,72];
+  weekChartInst=new Chart(ctx,{type:'bar',data:{labels:days,datasets:[{label:'Avg Sales ($K)',data:vals,backgroundColor:days.map((_,i)=>i>=5?'#6366f1':'rgba(99,102,241,0.4)'),borderRadius:6,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2235',bodyColor:'#94a3b8',borderColor:'rgba(99,102,241,0.3)',borderWidth:1}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10},callback:v=>`$${v}K`}}}}});
+}
+
+function initChannelChart(){
+  const ctx=document.getElementById('channelChart').getContext('2d');
+  channelChartInst=new Chart(ctx,{type:'doughnut',data:{labels:['Online 52%','Retail 31%','Wholesale 17%'],datasets:[{data:[52,31,17],backgroundColor:['#6366f1','#8b5cf6','#06b6d4'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:true,position:'right',labels:{color:'#94a3b8',font:{size:11},boxWidth:10,padding:10}}},layout:{padding:10}}});
+}
+
+function initForecastChart(){
+  const ctx=document.getElementById('forecastChart').getContext('2d');
+  const g=makeGrad(ctx,'rgba(16,185,129,0.2)','rgba(16,185,129,0.02)');
+  forecastChartInst=new Chart(ctx,{type:'line',data:{labels:forecastLabels,datasets:[
+    {label:'Actual',data:[...actualSales,...Array(6).fill(null)],borderColor:'#6366f1',backgroundColor:'transparent',tension:0.4,pointRadius:3,borderWidth:2.5},
+    {label:'Predicted',data:[...Array(11).fill(null),582,610,638,665,692,718,748],borderColor:'#10b981',backgroundColor:g,fill:true,borderDash:[6,3],tension:0.4,pointRadius:3,borderWidth:2},
+    {label:'Upper CI',data:upperBand,borderColor:'rgba(16,185,129,0.2)',backgroundColor:'rgba(16,185,129,0.08)',fill:'+1',pointRadius:0,borderWidth:1},
+    {label:'Lower CI',data:lowerBand,borderColor:'rgba(16,185,129,0.2)',fill:false,pointRadius:0,borderWidth:1},
+    {label:'Trend',data:forecastLabels.map((_,i)=>290+i*26),borderColor:'#f59e0b',backgroundColor:'transparent',borderDash:[2,4],pointRadius:0,borderWidth:1.5}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#1a2235',titleColor:'#f1f5f9',bodyColor:'#94a3b8',borderColor:'rgba(99,102,241,0.3)',borderWidth:1}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10},callback:v=>`$${v}K`}}}}});
+}
+
+function initAccuracyChart(){
+  const ctx=document.getElementById('accuracyChart').getContext('2d');
+  accuracyChartInst=new Chart(ctx,{type:'bar',data:{labels:['ARIMA','Prophet','LSTM','Ensemble'],datasets:[{label:'Accuracy %',data:[94.2,96.7,97.9,98.4],backgroundColor:['rgba(99,102,241,0.6)','rgba(139,92,246,0.7)','rgba(6,182,212,0.7)','rgba(16,185,129,0.8)'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2235',bodyColor:'#94a3b8',borderColor:'rgba(99,102,241,0.3)',borderWidth:1,callbacks:{label:i=>`${i.parsed.x.toFixed(1)}%`}}},scales:{x:{min:90,max:100,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10},callback:v=>`${v}%`}},y:{grid:{display:false},ticks:{color:'#94a3b8',font:{size:11}}}}}});
+}
+
+function initSeasonChart(){
+  const ctx=document.getElementById('seasonChart').getContext('2d');
+  const idx=[0.72,0.68,0.81,0.88,0.94,0.91,0.97,1.02,1.05,1.18,1.42,1.61];
+  seasonChartInst=new Chart(ctx,{type:'bar',data:{labels:months,datasets:[{label:'Seasonality Index',data:idx,backgroundColor:idx.map(v=>v>1?'rgba(99,102,241,0.8)':'rgba(99,102,241,0.3)'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2235',bodyColor:'#94a3b8',borderColor:'rgba(99,102,241,0.3)',borderWidth:1,callbacks:{label:i=>`Index: ${i.parsed.y.toFixed(2)}`}}},scales:{x:{grid:{display:false},ticks:{color:'#64748b',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10}},suggestedMin:0.5,suggestedMax:1.7}}}});
+}
+
+function initPromoChart(){
+  const ctx=document.getElementById('promoChart').getContext('2d');
+  promoChartInst=new Chart(ctx,{type:'bar',data:{labels:months,datasets:[
+    {label:'Promo',data:[145,132,168,182,201,188,218,237,246,280,312,341],backgroundColor:'rgba(99,102,241,0.8)',borderRadius:4},
+    {label:'Non-Promo',data:[175,166,177,198,211,210,223,230,243,230,236,241],backgroundColor:'rgba(100,116,139,0.4)',borderRadius:4}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:'#94a3b8',font:{size:10},boxWidth:10}}},scales:{x:{stacked:false,grid:{display:false},ticks:{color:'#64748b',font:{size:9}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10},callback:v=>`$${v}K`}}}}});
+}
+
+function initDiscountChart(){
+  const ctx=document.getElementById('discountChart').getContext('2d');
+  discountChartInst=new Chart(ctx,{type:'line',data:{labels:['5%','10%','15%','20%','25%','30%','35%','40%'],datasets:[{label:'Sales Lift %',data:[8,17,29,38,47,44,39,31],borderColor:'#8b5cf6',backgroundColor:'rgba(139,92,246,0.2)',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:'#8b5cf6',borderWidth:2.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2235',bodyColor:'#94a3b8',borderColor:'rgba(99,102,241,0.3)',borderWidth:1,callbacks:{label:i=>`Lift: +${i.parsed.y}%`}}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10},callback:v=>`+${v}%`}}}}});
+}
+
+function initRoiChart(){
+  const ctx=document.getElementById('roiChart').getContext('2d');
+  const g=makeGrad(ctx,'rgba(16,185,129,0.3)','rgba(16,185,129,0.02)');
+  roiChartInst=new Chart(ctx,{type:'line',data:{labels:months,datasets:[{label:'Campaign ROI %',data:[240,218,278,295,312,301,334,348,362,389,420,445],borderColor:'#10b981',backgroundColor:g,fill:true,tension:0.4,pointRadius:3,borderWidth:2.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10},callback:v=>`${v}%`}}}}});
+}
+
+function initDecompChart(){
+  const ctx=document.getElementById('decompChart').getContext('2d');
+  decompChartInst=new Chart(ctx,{type:'line',data:{labels:forecastLabels,datasets:[
+    {label:'Trend',data:[310,316,322,331,340,348,357,368,378,390,405,420,437,454,471,489,508,528],borderColor:'#f59e0b',tension:0.4,pointRadius:0,borderWidth:2},
+    {label:'Seasonal',data:[10,-18,23,49,72,50,84,99,111,120,143,162,170,184,194,203,210,220],borderColor:'#6366f1',borderDash:[4,3],tension:0.4,pointRadius:0,borderWidth:1.5},
+    {label:'Residual',data:[0,0,0,0,0,0,0,0,0,0,0,0,3,-0,0,0,0,0].map(v=>v+(Math.random()-0.5)*8),borderColor:'rgba(100,116,139,0.6)',tension:0.1,pointRadius:0,borderWidth:1}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:'#94a3b8',font:{size:10},boxWidth:10}}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#64748b',font:{size:9}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:9}}}}}});
+}
+
+function buildHeatmap(){
+  const mRow=document.getElementById('monthsRow');
+  const grid=document.getElementById('heatmapGrid');
+  const vals=[[62,58,74,81,92,88,97,104,111,123,148,172],[68,63,79,87,99,94,104,112,119,132,159,185]];
+  months.forEach(m=>{const el=document.createElement('div');el.className='month-label';el.textContent=m;mRow.appendChild(el)});
+  const years=['2025','2026'];
+  vals.forEach((yr,yi)=>{
+    yr.forEach((v,mi)=>{
+      const alpha=0.1+((v-58)/(185-58))*0.9;
+      const el=document.createElement('div');
+      el.className='heatmap-cell';
+      el.style.background=`rgba(99,102,241,${alpha.toFixed(2)})`;
+      el.style.color=alpha>0.6?'#c7d2fe':'rgba(148,163,184,0.8)';
+      el.textContent=`$${v}K`;
+      el.title=`${months[mi]} ${2025+yi}: $${v}K`;
+      grid.appendChild(el);
+    });
+  });
+}
+
+function buildTopProducts(){
+  const prods=[
+    {name:'Electronics Bundle',val:'$812K',pct:82,color:'#6366f1'},
+    {name:'Smart Home Kit',val:'$634K',pct:64,color:'#8b5cf6'},
+    {name:'Sports Pro Set',val:'$521K',pct:53,color:'#06b6d4'},
+    {name:'Premium Apparel',val:'$418K',pct:42,color:'#10b981'},
+    {name:'Garden Essentials',val:'$312K',pct:32,color:'#f59e0b'}
+  ];
+  const c=document.getElementById('topProds');
+  c.innerHTML=prods.map(p=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--text1);font-weight:500">${p.name}</span><span style="color:var(--text2)">${p.val}</span></div><div style="background:rgba(255,255,255,0.06);border-radius:4px;height:5px"><div style="background:${p.color};width:${p.pct}%;height:100%;border-radius:4px"></div></div></div>`).join('');
+}
+
+function buildHolidays(){
+  const holidays=[
+    {name:'Diwali Festival',lift:'+68%',color:'#f59e0b'},
+    {name:'Christmas Season',lift:'+82%',color:'#10b981'},
+    {name:'New Year Sale',lift:'+41%',color:'#6366f1'},
+    {name:'Summer Campaign',lift:'+29%',color:'#06b6d4'},
+    {name:'Independence Day',lift:'+22%',color:'#8b5cf6'}
+  ];
+  document.getElementById('holidayList').innerHTML=holidays.map(h=>`<div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border-radius:8px;padding:8px 10px;border:1px solid var(--border2)"><span style="font-size:12px;color:var(--text2)">${h.name}</span><span style="font-size:12px;font-weight:700;color:${h.color}">${h.lift}</span></div>`).join('');
+}
+
+function buildRecs(){
+  const recs=[
+    {icon:'ti-trending-up',cls:'green',title:'Scale Electronics inventory',desc:'Electronics Bundle is forecast to grow 34% in Q3. Increase stock by 25-30% to avoid stockouts during peak demand.'},
+    {icon:'ti-calendar-event',cls:'blue',title:'Launch Diwali campaign early',desc:'Historical data shows 68% lift during Diwali. Start campaign 3 weeks early for maximum reach and revenue capture.'},
+    {icon:'ti-alert-triangle',cls:'amber',title:'Optimize 35-40% discount tier',desc:'Discounts above 30% show diminishing returns. Cap campaigns at 25-28% for optimal lift with higher margin protection.'},
+    {icon:'ti-package',cls:'red',title:'Low stock alert: Garden Essentials',desc:'Current inventory covers only 18 days at forecasted demand. Reorder within 5 days to prevent revenue loss.'}
+  ];
+  document.getElementById('recList').innerHTML=recs.map(r=>`<div class="rec-item"><div class="rec-icon ${r.cls}"><i class="ti ${r.icon}" aria-hidden="true"></i></div><div class="rec-text"><strong>${r.title}</strong><br>${r.desc}</div></div>`).join('');
+}
+
+function buildRisks(){
+  const risks=[
+    {label:'Supply Chain Disruption',level:'Medium',color:'#f59e0b'},
+    {label:'Competitive Pricing Pressure',level:'Low',color:'#10b981'},
+    {label:'Seasonal Demand Drop (Feb)',level:'High',color:'#ef4444'},
+    {label:'Currency Fluctuation',level:'Low',color:'#10b981'}
+  ];
+  document.getElementById('riskList').innerHTML=risks.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border-radius:8px;padding:8px 10px;border:1px solid var(--border2)"><span style="font-size:12px;color:var(--text2)">${r.label}</span><span style="font-size:10px;font-weight:700;color:${r.color};padding:3px 8px;background:${r.color}22;border-radius:20px">${r.level}</span></div>`).join('');
+}
+
+function buildInventory(){
+  const items=[
+    {label:'Electronics Bundle',status:'Reorder Now',icon:'ti-alert-circle',color:'#ef4444'},
+    {label:'Smart Home Kit',status:'Adequate (45d)',icon:'ti-circle-check',color:'#10b981'},
+    {label:'Sports Pro Set',status:'Watch (22d)',icon:'ti-eye',color:'#f59e0b'},
+    {label:'Premium Apparel',status:'Adequate (60d)',icon:'ti-circle-check',color:'#10b981'}
+  ];
+  document.getElementById('inventoryList').innerHTML=items.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border-radius:8px;padding:8px 10px;border:1px solid var(--border2)"><span style="font-size:12px;color:var(--text2)">${i.label}</span><span style="font-size:10px;font-weight:600;color:${i.color};display:flex;align-items:center;gap:4px"><i class="ti ${i.icon}" aria-hidden="true"></i>${i.status}</span></div>`).join('');
+}
+
+let currentModel='Prophet',currentHorizon=60;
+function setModel(m,btn){
+  currentModel=m;
+  document.querySelectorAll('.model-btns .mbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('modelLabel').textContent=m;
+  if(forecastChartInst)forecastChartInst.update();
+}
+function setHorizon(h,btn){
+  currentHorizon=h;
+  document.querySelectorAll('.horizon-btns .hbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('horizonLabel').textContent=`${h}-day`;
+}
+
+function switchTab(i){
+  document.querySelectorAll('.tab').forEach((t,idx)=>t.classList.toggle('active',idx===i));
+  document.querySelectorAll('.section').forEach((s,idx)=>s.classList.toggle('active',idx===i));
+  if(i===1&&!forecastChartInst){setTimeout(()=>{initForecastChart();initAccuracyChart();},100)}
+  if(i===2&&!seasonChartInst){setTimeout(()=>{initSeasonChart();initDecompChart();buildHeatmap();buildHolidays();},100)}
+  if(i===3&&!promoChartInst){setTimeout(()=>{initPromoChart();initDiscountChart();initRoiChart();},100)}
+  if(i===4){buildRecs();buildRisks();buildInventory();}
+}
+
+async function generateInsight(){
+  const btn=document.getElementById('genBtn');
+  const out=document.getElementById('insightOutput');
+  const type=document.getElementById('insightType').value;
+  btn.disabled=true;
+  btn.innerHTML='<span class="spin"><i class="ti ti-loader" aria-hidden="true"></i></span> Analyzing...';
+  
+  const prompts={
+    forecast:`You are a senior business analyst. Based on this sales data: Total Revenue $4.82M, YoY Growth 18.4%, monthly sales trend growing from $320K to $582K over 12 months, with LSTM forecast accuracy of 97.9%. Provide 4 specific, actionable forecast insights about: 1) Expected sales trajectory for next quarter 2) Key growth drivers 3) Risk factors 4) Revenue target recommendations. Be specific with numbers. Keep each insight to 2 sentences.`,
+    inventory:`You are an inventory optimization expert. Sales data: Electronics ($812K, growing), Smart Home ($634K), Sports ($521K), Apparel ($418K), Garden ($312K). Diwali season approaching with historical 68% lift. Provide 4 specific inventory recommendations with quantities and timing. Be concise and actionable.`,
+    risk:`You are a risk analyst. Revenue $4.82M with 18.4% growth. Identify 4 specific revenue risks with probability percentages and mitigation strategies. Include seasonal risk (Feb dip), competitive risk, and supply chain considerations. Be concise with specific figures.`,
+    seasonal:`You are a seasonal strategy expert. Seasonality index shows December peak at 1.61, November at 1.42, with summer trough at 0.68-0.72. Diwali generates 68% lift, Christmas 82%. Provide 4 specific seasonal strategies to maximize revenue in high-season and protect revenue in low-season.`,
+    promo:`You are a promotions analyst. Data shows 25% discount generates 47% sales lift (optimal), above 30% shows diminishing returns. Average campaign ROI is 312%. Promo revenue $2.1M vs $2.72M non-promo. Provide 4 specific promotion optimization recommendations with expected ROI impact.`
+  };
+  
+  out.innerHTML=`<div class="insight-loading"><span class="spin"><i class="ti ti-brain" aria-hidden="true"></i></span> Claude is analyzing your sales data...</div>`;
+  
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompts[type]}]
+      })
+    });
+    const data=await resp.json();
+    const text=data.content?.map(c=>c.text||'').join('');
+    out.innerHTML=`<div style="background:var(--surface2);border-radius:10px;padding:14px;border:1px solid var(--border2)"><div style="font-size:10px;color:var(--accent1);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px"><i class="ti ti-sparkles" aria-hidden="true"></i> Claude Analysis — ${document.getElementById('insightType').options[document.getElementById('insightType').selectedIndex].text}</div><div class="insight-text">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong style="color:var(--text1)">$1</strong>')}</div></div>`;
+  }catch(e){
+    out.innerHTML=`<div style="color:var(--danger);font-size:12px;padding:8px">Unable to connect to AI engine. Please try again.</div>`;
+  }
+  btn.disabled=false;
+  btn.innerHTML='<i class="ti ti-robot" aria-hidden="true"></i> Generate AI Insight';
+}
+
+window.addEventListener('load',()=>{
+  initMainChart();
+  initWeekChart();
+  initChannelChart();
+  buildTopProducts();
+});
+</script>
